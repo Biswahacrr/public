@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSAM TEAM MODS - INJECTOR PORTAL</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #060608;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 15px;
+        }
+        
+        /* Animated Cyber Background Effect */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(188, 19, 254, 0.08) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 420px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hidden { display: none !important; opacity: 0; transform: scale(0.9); }
+        
+        /* Neon Stylish Typography */
+        .title-biswajit { 
+            color: #bc13fe; 
+            font-size: 3.2rem; 
+            font-weight: 900; 
+            text-shadow: 0 0 20px rgba(188, 19, 254, 0.7); 
+            letter-spacing: 3px; 
+            text-align: center; 
+        }
+        .title-hacker { 
+            color: #ff0000; 
+            font-size: 1.6rem; 
+            font-weight: 800; 
+            text-shadow: 0 0 12px rgba(255, 0, 0, 0.7); 
+            margin-bottom: 30px; 
+            text-align: center; 
+            letter-spacing: 1px;
+        }
+        
+        /* Glassmorphism Premium Login Box */
+        .login-box-container {
+            background: rgba(15, 15, 18, 0.95);
+            padding: 30px 24px;
+            border-radius: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            position: relative;
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Language Dropdown Container */
+        .lang-section {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .lang-select {
+            padding: 8px 12px;
+            background: #121214;
+            color: #fff;
+            border: 1px solid rgba(188, 19, 254, 0.4);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .lang-select:focus {
+            border-color: #bc13fe;
+            box-shadow: 0 0 8px rgba(188, 19, 254, 0.4);
+        }
+        
+        /* Inputs Wrap & Style */
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            transition: all 0.3s;
+        }
+        .input-box {
+            padding: 14px 14px 14px 42px;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #222;
+            background: #121214;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-box:focus { 
+            border-color: #bc13fe; 
+            box-shadow: 0 0 8px rgba(188, 19, 254, 0.3); 
+        }
+        .input-box:focus + i {
+            color: #bc13fe;
+        }
+        
+        /* Neon Cyber Button */
+        .btn {
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: transparent;
+            color: white;
+            border: 2px solid #bc13fe;
+            cursor: pointer;
+            border-radius: 14px;
+            text-transform: uppercase;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            background: #bc13fe;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        #status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            min-height: 22px;
+        }
+        
+        /* Full Screen Maintenance Overlap */
+        #maintenance-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #060608;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #maintenance-screen i.fa-ban {
+            font-size: 4.5rem;
+            color: #ff3b30;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        #maintenance-screen h1 {
+            color: #ff3b30;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        #maintenance-screen p {
+            font-size: 1.05rem;
+            color: #888;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .join-btn {
+            border-color: #0088cc;
+            color: #fff;
+            max-width: 280px;
+        }
+        .join-btn:hover {
+            background: #0088cc;
+            box-shadow: 0 0 20px rgba(0, 136, 204, 0.6);
+        }
+        
+        .footer-copyright {
+            position: absolute;
+            bottom: 20px;
+            color: #444;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-align: center;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.08); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen" class="container">
+        <div class="title-biswajit">BISWAJIT</div>
+        <div class="title-hacker">HACKER BISWAJIT</div>
+        <button class="btn" onclick="showLoginScreen()" style="margin-top: 10px; max-width: 240px;">
+            Continue <i class="fa-solid fa-angles-right"></i>
+        </button>
+    </div>
+
+    <div id="login-screen" class="container hidden">
+        <div class="login-box-container">
+            <div class="lang-section">
+                <select id="lang-select" onchange="changeLanguage()" class="lang-select">
+                    <option value="en">🌐 English</option>
+                    <option value="hi">🌐 Hindi / हिंदी</option>
+                    <option value="as">🌐 Assamese / অসমীয়া</option>
+                    <option value="br">🌐 Portuguese / Brazil</option>
+                    <option value="te">🌐 Telugu / తెలుగు</option>
+                    <option value="ta">🌐 Tamil / தமிழ்</option>
+                </select>
+            </div>
+            
+            <h2 id="login-title" class="login-title">ASSAM TEAM MODS</h2>
+            
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username" class="input-box">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" class="input-box">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            
+            <button class="btn" id="login-btn" onclick="processLogin()">
+                <i class="fa-solid fa-key"></i> <span id="login-text">Login</span>
+            </button>
+            
+            <p id="status-msg"></p>
+        </div>
+    </div>
+
+    <div id="maintenance-screen" class="hidden">
+        <i class="fa-solid fa-ban"></i>
+        <h1 id="m-text-main">Ye Injector Abhi Expire Ho Chuka Hai</h1>
+        <p id="m-text-sub">New Update Ka Waite Kare</p>
+        <button class="btn join-btn" id="m-join-btn" onclick="goToTelegram()">
+            <i class="fa-brands fa-telegram"></i> JOIN TELEGRAM
+        </button>
+        <p id="m-copyright" class="footer-copyright"></p>
+    </div>
+
+    <script>
+        // Database Config
+        const firebaseConfig = {
+            databaseURL: "https://assamteammods-default-rtdb.firebaseio.com/"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Multi Language Data Map
+        const langData = {
+            en: { user: "Username", pass: "Password", login: "Login", empty: "please enter user pass" },
+            hi: { user: "उपयोगकर्ता नाम", pass: "पासवर्ड", login: "लॉगिन", empty: "कृपया यूजर और पासवर्ड डालें" },
+            as: { user: "ইউজাৰনেম", pass: "পাছৱৰ্ড", login: "লগইন", empty: "অনুগ্ৰহ কৰি ইউজাৰ পাছৱৰ্ড লিখক" },
+            br: { user: "Usuário", pass: "Senha", login: "Conectar", empty: "Por favor insira usuário e senha" },
+            te: { user: "వినియోగదారు పేరు", pass: "పాస్వర్డ్", login: "లాగిన్", empty: "దయచేసి యూజర్ పాస్వర్డ్ నమోదు చేయండి" },
+            ta: { user: "பயனர் பெயர்", pass: "கடவுச்சொல்", login: "உள்நுழை", empty: "பயனர் கடவுச்சொல்லை உள்ளிடவும்" }
+        };
+
+        function showLoginScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function changeLanguage() {
+            const selectedLang = document.getElementById('lang-select').value;
+            document.getElementById('username').placeholder = langData[selectedLang].user;
+            document.getElementById('password').placeholder = langData[selectedLang].pass;
+            document.getElementById('login-text').innerText = langData[selectedLang].login;
+        }
+
+        let telegramLink = "https://t.me/";
+        
+        // Live Admin Panel Customizer Observer Listener
+        database.ref("system_settings").on("value", (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                if (data.website_title) {
+                    document.getElementById('login-title').innerText = data.website_title;
+                }
+                if (data.copyright_text) {
+                    document.getElementById('m-copyright').innerText = data.copyright_text;
+                }
+                if (data.telegram_url) {
+                    telegramLink = data.telegram_url;
+                }
+                
+                if (data.maintenance === true) {
+                    document.getElementById('maintenance-screen').classList.remove('hidden');
+                    document.getElementById('welcome-screen').classList.add('hidden');
+                    document.getElementById('login-screen').classList.add('hidden');
+                } else {
+                    document.getElementById('maintenance-screen').classList.add('hidden');
+                }
+            }
+        });
+
+        function goToTelegram() {
+            window.location.href = telegramLink;
+        }
+
+        function processLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const msg = document.getElementById('status-msg');
+            const selectedLang = document.getElementById('lang-select').value;
+
+            if (!user || !pass) {
+                msg.style.color = "orange";
+                msg.innerText = langData[selectedLang].empty;
+                return;
+            }
+
+            database.ref("users/" + user).once("value").then((snapshot) => {
+                if (snapshot.exists()) {
+                    const userData = snapshot.val();
+                    
+                    if (userData.password === pass) {
+                        const currentTime = new Date().getTime();
+                        const expireTime = parseInt(userData.expire_time);
+
+                        if (currentTime > expireTime) {
+                            msg.style.color = "#ff3b30";
+                            msg.innerText = "user pass expire please connect the owner";
+                            setTimeout(() => {
+                                window.location.href = "https://wa.me/916002162870";
+                            }, 2000);
+                        } else {
+                            msg.style.color = "#4cd964";
+                            msg.innerText = "user pass correct login successfully";
+                            // AIDE Pro integration trigger point can be added here
+                        }
+                    } else {
+                        msg.style.color = "#ff3b30";
+                        msg.innerText = "user pass is wrong";
+                    }
+                } else {
+                    msg.style.color = "#ff3b30";
+                    msg.innerText = "user pass is wrong";
+                }
+            }).catch((error) => {
+                msg.style.color = "orange";
+                msg.innerText = "Database connection error!";
+            });
+        }
+    </script>
+</body>
+</html>
